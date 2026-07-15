@@ -1,0 +1,137 @@
+﻿@model MLhw1.Models.HeartPredictionViewModel
+
+@{
+    ViewData["Title"] = "Діагностика серця";
+}
+
+<div class="container-fluid px-4 mt-3">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center py-2">
+            <h4 class="mb-0">Діагностика ризику серцевих захворювань</h4>
+        </div>
+        <div class="card-body py-2 px-3">
+
+            @if (ViewBag.Result != null)
+            {
+                <div class="alert alert-@ViewBag.AlertClass text-center py-2 fw-bold mb-3" role="alert" style="font-size: 1.1rem;">
+                    @ViewBag.Result
+                </div>
+            }
+
+            <form asp-action="Predict" method="post">
+                <div class="row row-cols-1 row-cols-md-3 g-2">
+                    
+                    <div class="col">
+                        <label asp-for="Age" class="form-label small fw-bold mb-1"></label>
+                        <input asp-for="Age" class="form-control form-control-sm" type="number" />
+                        <span asp-validation-for="Age" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Sex" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Sex" class="form-select form-select-sm">
+                            <option value="1">Чоловіча</option>
+                            <option value="0">Жіноча</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Cp" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Cp" class="form-select form-select-sm">
+                            <option value="0">Типова стенокардія</option>
+                            <option value="1">Атипова стенокардія</option>
+                            <option value="2">Неангінальний біль</option>
+                            <option value="3">Безсимптомно</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Trestbps" class="form-label small fw-bold mb-1"></label>
+                        <input asp-for="Trestbps" class="form-control form-control-sm" type="number" />
+                        <span asp-validation-for="Trestbps" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Chol" class="form-label small fw-bold mb-1"></label>
+                        <input asp-for="Chol" class="form-control form-control-sm" type="number" />
+                        <span asp-validation-for="Chol" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Fbs" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Fbs" class="form-select form-select-sm">
+                            <option value="0">Ні (<= 120 мг/дл)</option>
+                            <option value="1">Так (> 120 мг/дл)</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Restecg" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Restecg" class="form-select form-select-sm">
+                            <option value="0">Норма</option>
+                            <option value="1">Аномалії хвилі ST-T</option>
+                            <option value="2">Гіпертрофія лівого шлуночка</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Thalach" class="form-label small fw-bold mb-1"></label>
+                        <input asp-for="Thalach" class="form-control form-control-sm" type="number" />
+                        <span asp-validation-for="Thalach" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Exang" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Exang" class="form-select form-select-sm">
+                            <option value="0">Ні</option>
+                            <option value="1">Так</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Oldpeak" class="form-label small fw-bold mb-1"></label>
+                        <input asp-for="Oldpeak" class="form-control form-control-sm" type="number" step="0.1" />
+                        <span asp-validation-for="Oldpeak" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Slope" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Slope" class="form-select form-select-sm">
+                            <option value="0">Висхідний</option>
+                            <option value="1">Горизонтальний</option>
+                            <option value="2">Нисхідний</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label asp-for="Ca" class="form-label small fw-bold mb-1"></label>
+                        <select asp-for="Ca" class="form-select form-select-sm">
+                            <option value="0">0 судин</option>
+                            <option value="1">1 судина</option>
+                            <option value="2">2 судини</option>
+                            <option value="3">3 судини</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 offset-md-4 mt-2">
+                        <label asp-for="Thal" class="form-label small fw-bold mb-1 d-block text-center"></label>
+                        <select asp-for="Thal" class="form-select form-select-sm text-center">
+                            <option value="2">Нормальний</option>
+                            <option value="1">Фіксований дефект</option>
+                            <option value="3">Оборотний дефект</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3 mb-2">
+                    <button type="submit" class="btn btn-success btn-sm px-5 fw-bold" style="font-size: 0.95rem;">Отримати прогноз</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

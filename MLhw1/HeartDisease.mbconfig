@@ -1,0 +1,576 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "D:\\STEP\\AWS\\heart.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "age",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "sex",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "cp",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "trestbps",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "chol",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "fbs",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "restecg",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "thalach",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "exang",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "oldpeak",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "slope",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "ca",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "thal",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "target",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.99724770642201821,
+        "RuntimeInSeconds": 5.962,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e10",
+          "e0": {
+            "OutputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e10": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "OutputColumnName": "target",
+            "InputColumnName": "target",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e3": {
+            "NumberOfLeaves": 116,
+            "MinimumExampleCountPerLeaf": 4,
+            "NumberOfTrees": 244,
+            "MaximumBinCountPerFeature": 8,
+            "FeatureFraction": 0.83948048720902935,
+            "LearningRate": 0.99999977667298645,
+            "LabelColumnName": "target",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastTreeOva",
+        "Score": 0.99600000000000011,
+        "RuntimeInSeconds": 4.004,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e10",
+          "e0": {
+            "OutputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e10": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "OutputColumnName": "target",
+            "InputColumnName": "target",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e3": {
+            "NumberOfLeaves": 238,
+            "MinimumExampleCountPerLeaf": 3,
+            "NumberOfTrees": 98,
+            "MaximumBinCountPerFeature": 13,
+            "FeatureFraction": 0.86477971719198921,
+            "LearningRate": 0.99999977667298645,
+            "LabelColumnName": "target",
+            "FeatureColumnName": "Features",
+            "DiskTranspose": false
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.99600000000000011,
+        "RuntimeInSeconds": 1.431,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5 * e10",
+          "e0": {
+            "OutputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e10": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "OutputColumnName": "target",
+            "InputColumnName": "target",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfLeaves": 100,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 784,
+            "SubsampleFraction": 0.99999977667298645,
+            "MaximumBinCountPerFeature": 225,
+            "FeatureFraction": 0.96634185865678568,
+            "L1Regularization": 3.9077700451171959E-10,
+            "L2Regularization": 0.99999977667298645,
+            "LabelColumnName": "target",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.99600000000000011,
+        "RuntimeInSeconds": 1.519,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5 * e10",
+          "e0": {
+            "OutputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e10": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "OutputColumnName": "target",
+            "InputColumnName": "target",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfLeaves": 197,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 896,
+            "SubsampleFraction": 0.69829165154946971,
+            "MaximumBinCountPerFeature": 227,
+            "FeatureFraction": 0.96239539923323714,
+            "L1Regularization": 3.4162609177173882E-10,
+            "L2Regularization": 0.99999977667298645,
+            "LabelColumnName": "target",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmMulti",
+        "Score": 0.99600000000000011,
+        "RuntimeInSeconds": 1.839,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e5 * e10",
+          "e0": {
+            "OutputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "age",
+              "sex",
+              "cp",
+              "trestbps",
+              "chol",
+              "fbs",
+              "restecg",
+              "thalach",
+              "exang",
+              "oldpeak",
+              "slope",
+              "ca",
+              "thal"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e10": {
+            "OutputColumnName": "PredictedLabel",
+            "InputColumnName": "PredictedLabel"
+          },
+          "e2": {
+            "OutputColumnName": "target",
+            "InputColumnName": "target",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e5": {
+            "NumberOfLeaves": 364,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 978,
+            "SubsampleFraction": 0.99999977667298645,
+            "MaximumBinCountPerFeature": 222,
+            "FeatureFraction": 0.967153440943393,
+            "L1Regularization": 3.6406350840247353E-10,
+            "L2Regularization": 0.992059313466685,
+            "LabelColumnName": "target",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "ReplaceMissingValues",
+      "e1": "Concatenate",
+      "e2": "MapValueToKey",
+      "e3": "FastTreeOva",
+      "e4": "FastForestOva",
+      "e5": "LightGbmMulti",
+      "e6": "LbfgsLogisticRegressionOva",
+      "e7": "LbfgsMaximumEntropyMulti",
+      "e8": "SdcaMaximumEntropyMulti",
+      "e9": "SdcaLogisticRegressionOva",
+      "e10": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * (e3 + e4 + e5 + e6 + e7 + e8 + e9) * e10",
+    "MetricName": "MacroAccuracy",
+    "ModelFilePath": "D:\\STEP\\AWS\\MLhw1\\MLhw1\\HeartDisease.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 10000,
+    "LabelColumn": "target",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}
